@@ -1,0 +1,65 @@
+# LegalX Band — 5 remote agents on Band Pro, Feather Premium inference, AIML fallback.
+# Credentials via .env (BAND_*_AGENT_ID / BAND_*_API_KEY).
+
+defaults:
+  max_tokens: 2048
+  temperature: 0.2
+  runtime: langgraph
+
+agents:
+  orchestrator:
+    mention: "@Orchestrator"
+    office: front_office
+    kind: orchestrator
+    model_tier: synthesis
+    band:
+      agent_id_env: BAND_ORCHESTRATOR_AGENT_ID
+      api_key_env: BAND_ORCHESTRATOR_API_KEY
+    prompt: orchestrator.md
+    max_tokens: 3500
+
+  research:
+    mention: "@Research Agent"
+    office: middle_office
+    kind: specialist
+    model_tier: specialist
+    capabilities: [legislation.gov.uk, eur_lex, find_case_law, bailii]
+    band:
+      agent_id_env: BAND_RESEARCH_AGENT_ID
+      api_key_env: BAND_RESEARCH_API_KEY
+    prompt: research.md
+    max_tokens: 3000
+
+  analysis:
+    mention: "@Analysis Agent"
+    office: middle_office
+    kind: specialist
+    model_tier: specialist
+    capabilities: [legislation.gov.uk, companies_house, gdpr, fca_handbook]
+    band:
+      agent_id_env: BAND_ANALYSIS_AGENT_ID
+      api_key_env: BAND_ANALYSIS_API_KEY
+    prompt: analysis.md
+    max_tokens: 3000
+
+  drafting:
+    mention: "@Drafting Agent"
+    office: middle_office
+    kind: specialist
+    model_tier: synthesis
+    band:
+      agent_id_env: BAND_DRAFTING_AGENT_ID
+      api_key_env: BAND_DRAFTING_API_KEY
+    prompt: drafting.md
+    max_tokens: 3500
+
+  audit:
+    mention: "@Audit Agent"
+    office: back_office
+    kind: backoffice
+    model_tier: specialist
+    mode: events_only
+    band:
+      agent_id_env: BAND_AUDIT_AGENT_ID
+      api_key_env: BAND_AUDIT_API_KEY
+    prompt: audit.md
